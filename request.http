@@ -1,0 +1,8 @@
+### Invalid request that triggers the ValidateError union message embedding values
+POST http://localhost:9211/repro
+Content-Type: application/json
+
+{
+  "links": "PRIVATE USER CONTENT",
+  "linkLocation": "PRIVATE USER CONTENT"
+}

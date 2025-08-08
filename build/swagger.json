@@ -1,0 +1,105 @@
+{
+	"openapi": "3.0.0",
+	"components": {
+		"examples": {},
+		"headers": {},
+		"parameters": {},
+		"requestBodies": {},
+		"responses": {},
+		"schemas": {
+			"SingleAddLinkRequestBody": {
+				"description": "Single link body",
+				"properties": {
+					"link": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"link"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"BatchAddLinkRequestBody": {
+				"description": "Batch add link body",
+				"properties": {
+					"links": {
+						"items": {
+							"properties": {
+								"link": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"link"
+							],
+							"type": "object"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"links"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"AddLinkRequestBody": {
+				"anyOf": [
+					{
+						"$ref": "#/components/schemas/SingleAddLinkRequestBody"
+					},
+					{
+						"$ref": "#/components/schemas/BatchAddLinkRequestBody"
+					}
+				],
+				"description": "Union that triggers the ValidateError issue"
+			}
+		},
+		"securitySchemes": {}
+	},
+	"info": {
+		"title": "tsoa-repro",
+		"version": "1.0.0",
+		"license": {
+			"name": "MIT"
+		},
+		"contact": {}
+	},
+	"paths": {
+		"/repro": {
+			"post": {
+				"operationId": "AddLink",
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AddLinkRequestBody"
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AddLinkRequestBody"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"servers": [
+		{
+			"url": "/"
+		}
+	]
+}
